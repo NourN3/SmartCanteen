@@ -1,0 +1,2 @@
+ALTER TABLE commande
+ADD COLUMN menu_id BIGINT NULL;
