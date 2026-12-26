@@ -16,7 +16,7 @@ public class PlatMapper {
         dto.setPrix(plat.getPrix());
         dto.setImage(plat.getImage());
         dto.setActif(plat.isActif());
-
+        dto.setCategorie(plat.getCategorie());
         return dto;
     }
 }

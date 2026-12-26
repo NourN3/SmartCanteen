@@ -29,6 +29,10 @@ public class Plat {
 
     private String image;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 20)
+    private CategoriePlat categorie;
+
     @Column(nullable = false)
     private boolean actif = true;
 }

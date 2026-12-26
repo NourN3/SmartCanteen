@@ -33,6 +33,7 @@ public class ServicePlat implements PlatService {
         plat.setDescription(dto.getDescription());
         plat.setPrix(dto.getPrix());
         plat.setImage(dto.getImage());
+        plat.setCategorie(dto.getCategorie());
 
         if (dto.getActif() != null) {
             plat.setActif(dto.getActif());
@@ -83,6 +84,7 @@ public class ServicePlat implements PlatService {
         plat.setDescription(dto.getDescription());
         plat.setPrix(dto.getPrix());
         plat.setImage(dto.getImage());
+        plat.setCategorie(dto.getCategorie());
 
         if (dto.getActif() != null) {
             plat.setActif(dto.getActif());

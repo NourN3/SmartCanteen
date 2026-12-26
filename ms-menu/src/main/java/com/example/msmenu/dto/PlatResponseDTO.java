@@ -1,5 +1,6 @@
 package com.example.msmenu.dto;
 
+import com.example.msmenu.entities.CategoriePlat;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.NoArgsConstructor;
@@ -19,4 +20,6 @@ public class PlatResponseDTO {
     private BigDecimal prix;
     private String image;
     private boolean actif;
+    private CategoriePlat categorie;
+
 }

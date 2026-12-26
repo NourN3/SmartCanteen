@@ -1,6 +1,7 @@
 package com.example.msmenu.dto;
 
 
+import com.example.msmenu.entities.CategoriePlat;
 import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -26,5 +27,7 @@ public class PlatRequestDTO {
     private String image;
 
     private Boolean actif;
+    @NotNull(message = "La catégorie est obligatoire")
+    private CategoriePlat categorie;
 }
 
