@@ -13,23 +13,23 @@ SmartCanteen est une application permettant de centraliser la gestion des plats,
 - Assurer une communication fiable entre les microservices.
 - Sécuriser l'accès aux fonctionnalités selon les rôles des utilisateurs.
 
-##  Profils utilisateurs
+## Profils utilisateurs
 
 ### Administrateur
 
 - Gérer les plats et leurs catégories.
-- Créer, modifier et publier des menus.
-- Annuler un menu.
-- Consulter et ajuster les disponibilités.
-- Gérer les quantités prévues et validées.
+- Créer, modifier, publier et annuler des menus.
+- Consulter et gérer les disponibilités des plats.
+- Définir et valider les quantités nécessaires.
+- Consulter et gérer les commandes.
 
 ### Client
 
-- Créer un compte et se connecter.
-- Consulter les menus publiés.
-- Consulter les plats et leurs disponibilités.
-- Passer des commandes.
-- Consulter ses commandes et ses notifications.
+- Créer un compte et s'authentifier.
+- Consulter les menus publiés et leurs plats.
+- Vérifier les disponibilités avant de commander.
+- Passer des commandes et consulter leur état.
+- Consulter ses notifications.
 
 ##  Architecture technique
 
