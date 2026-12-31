@@ -1,0 +1,2 @@
+ALTER TABLE disponibilite
+DROP COLUMN quantite_recommandee;

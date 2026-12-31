@@ -21,5 +21,7 @@ public interface CommandeRepository extends JpaRepository<Commande, Long> {
     List<Commande> findByClientIdAndDateRetrait(Long clientId, LocalDate dateRetrait);
     @Query("SELECT DISTINCT c.clientId FROM Commande c WHERE c.menuId = :menuId")
     List<Long> findDistinctClientIdsByMenuId(@Param("menuId") Long menuId);
+
+    List<Commande> findByMenuIdAndStatut(Long menuId, StatutCommande statut);
 }
 

@@ -24,7 +24,6 @@ public class PlatRequestDTO {
     @Digits(integer = 8, fraction = 2)
     private BigDecimal prix;
 
-    private String image;
 
     private Boolean actif;
     @NotNull(message = "La catégorie est obligatoire")

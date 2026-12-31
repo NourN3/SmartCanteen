@@ -1,4 +1,3 @@
-
 package com.example.msavailability.services;
 
 import com.example.msavailability.dto.DisponibiliteRequestDTO;
@@ -47,7 +46,42 @@ public class ServiceDisponibilite implements DisponibiliteService {
 
         return DisponibiliteMapper.toDTO(saved);
     }
+    @Override
+    @Transactional
+    public DisponibiliteResponseDTO modifierQuantitePrevue(
+            Long id, Integer quantitePrevue) {
 
+        Disponibilite disponibilite = disponibiliteRepository
+                .findByIdForUpdate(id)
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Disponibilité introuvable."
+                ));
+
+        if (quantitePrevue == null || quantitePrevue < 0) {
+            throw new BusinessException(
+                    "La quantité prévue doit être positive ou nulle."
+            );
+        }
+
+        if (quantitePrevue < disponibilite.getQuantiteReservee()) {
+            throw new BusinessException(
+                    "La quantité prévue ne peut pas être inférieure aux quantités réservées."
+            );
+        }
+
+        disponibilite.setQuantitePrevue(quantitePrevue);
+
+        Disponibilite saved = disponibiliteRepository.save(disponibilite);
+
+        MouvementDisponibilite mouvement = new MouvementDisponibilite();
+        mouvement.setDisponibilite(saved);
+        mouvement.setTypeMouvement(TypeMouvement.AJUSTEMENT);
+        mouvement.setQuantite(quantitePrevue);
+
+        mouvementDisponibiliteRepository.save(mouvement);
+
+        return DisponibiliteMapper.toDTO(saved);
+    }
     @Override
     @Transactional(readOnly = true)
     public List<DisponibiliteResponseDTO> getAllDisponibilites() {
@@ -101,26 +135,6 @@ public class ServiceDisponibilite implements DisponibiliteService {
         return DisponibiliteMapper.toDTO(disponibilite);
     }
 
-    @Override
-    public List<DisponibiliteResponseDTO> getRecommendations(LocalDate date) {
-
-        List<Disponibilite> disponibilites =
-                disponibiliteRepository.findByDate(date);
-
-        return disponibilites.stream().map(disponibilite -> {
-
-            int quantiteRecommandee = (int) Math.ceil(
-                    disponibilite.getQuantiteReservee() * 1.05
-            );
-
-            disponibilite.setQuantiteRecommandee(quantiteRecommandee);
-
-            Disponibilite saved = disponibiliteRepository.save(disponibilite);
-
-            return DisponibiliteMapper.toDTO(saved);
-
-        }).toList();
-    }
 
     @Override
     @Transactional

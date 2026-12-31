@@ -18,4 +18,8 @@ public interface CommandeService {
 
     // Annuler une commande en vérifiant les droits de l'utilisateur
     CommandeResponseDTO annulerCommande(Long id, Long userId, String role);
+
+    boolean estCommandable(Long menuId);
+
+    List<Long> annulerCommandesParMenu(Long menuId);
 }

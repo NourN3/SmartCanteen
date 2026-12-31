@@ -1,5 +1,4 @@
 package com.example.msmenu.controllers;
-
 import com.example.msmenu.dto.PlatRequestDTO;
 import com.example.msmenu.dto.PlatResponseDTO;
 import com.example.msmenu.services.PlatService;

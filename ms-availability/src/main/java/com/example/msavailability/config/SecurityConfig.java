@@ -52,6 +52,11 @@ public class SecurityConfig {
                         ).hasRole("ADMIN")
 
                         .requestMatchers(
+                                HttpMethod.PUT,
+                                "/api/availabilities/*/quantite-prevue"
+                        ).hasRole("ADMIN")
+
+                        .requestMatchers(
                                 "/api/availabilities/*/history"
                         ).hasRole("ADMIN")
 

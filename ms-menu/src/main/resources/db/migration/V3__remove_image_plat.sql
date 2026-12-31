@@ -1,0 +1,2 @@
+ALTER TABLE plat
+DROP COLUMN image;

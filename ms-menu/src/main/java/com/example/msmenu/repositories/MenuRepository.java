@@ -13,5 +13,13 @@ public interface MenuRepository extends JpaRepository<Menu, Long> {
     Optional<Menu> findByDate(LocalDate date);
 
     List<Menu> findByStatut(StatutMenu statut);
-    boolean existsByDateAndIdNot(LocalDate date, Long id);
-}
+    boolean existsByDateAndIdNotAndStatutNot(
+            LocalDate date,
+            Long id,
+            StatutMenu statut
+    );
+
+    boolean existsByDateAndStatutNot(
+            LocalDate date,
+            StatutMenu statut
+    );}

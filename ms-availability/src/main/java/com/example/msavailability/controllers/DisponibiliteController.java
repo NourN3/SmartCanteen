@@ -29,6 +29,17 @@ public class DisponibiliteController {
         return disponibiliteService.creerDisponibilite(dto);
     }
 
+    // Modifier la quantité prévue
+    @PutMapping("/{id}/quantite-prevue")
+    public DisponibiliteResponseDTO modifierQuantitePrevue(
+            @PathVariable Long id,
+            @RequestParam Integer quantitePrevue) {
+
+        return disponibiliteService.modifierQuantitePrevue(
+                id, quantitePrevue
+        );
+    }
+
     // Recuperer toutes les disponibilites
     @GetMapping
     public List<DisponibiliteResponseDTO> getAllDisponibilites() {
@@ -61,12 +72,6 @@ public class DisponibiliteController {
             @PathVariable Long platId,
             @PathVariable LocalDate date) {
         return disponibiliteService.getDisponibiliteByPlatAndDate(platId, date);
-    }
-    // Obtenir les recommandations de quantite par date
-    @GetMapping("/recommendations/{date}")
-    public List<DisponibiliteResponseDTO> getRecommendations(
-            @PathVariable LocalDate date) {
-        return disponibiliteService.getRecommendations(date);
     }
 
     // Valider la quantite prevue

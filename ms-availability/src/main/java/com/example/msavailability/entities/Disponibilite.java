@@ -35,6 +35,4 @@ public class Disponibilite {
     @Column(nullable = false)
     private Integer quantiteValidee;
 
-    @Column(nullable = false)
-    private Integer quantiteRecommandee = 0;
 }

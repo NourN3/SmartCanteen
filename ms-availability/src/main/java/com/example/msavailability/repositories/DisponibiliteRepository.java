@@ -5,7 +5,6 @@ import com.example.msavailability.entities.Disponibilite;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
@@ -19,7 +18,13 @@ public interface DisponibiliteRepository extends JpaRepository<Disponibilite, Lo
     List<Disponibilite> findByPlatId(Long platId);
 
     boolean existsByPlatIdAndDate(Long platId, LocalDate date);
-
+    @Query(value = """
+    SELECT *
+    FROM disponibilite
+    WHERE id = :id
+    FOR UPDATE
+    """, nativeQuery = true)
+    Optional<Disponibilite> findByIdForUpdate(@Param("id") Long id);
     @Query(value = """
         SELECT *
         FROM disponibilite

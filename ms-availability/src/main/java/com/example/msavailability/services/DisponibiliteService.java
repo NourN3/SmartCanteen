@@ -20,11 +20,11 @@ public interface DisponibiliteService {
     List<DisponibiliteResponseDTO> getDisponibilitesByPlat(Long platId);
 
     DisponibiliteResponseDTO getDisponibiliteByPlatAndDate(Long platId, LocalDate date);
-    List<DisponibiliteResponseDTO> getRecommendations(LocalDate date);
 
     DisponibiliteResponseDTO validerDisponibilite(Long id, Integer quantiteValidee);
 
     List<MouvementDisponibilite> getHistorique(Long disponibiliteId);
     DisponibiliteResponseDTO reserverDisponibilite(Long platId, LocalDate date, Integer quantite);
     DisponibiliteResponseDTO annulerReservation(Long platId, LocalDate date, Integer quantite);
+    DisponibiliteResponseDTO modifierQuantitePrevue(Long id, Integer quantitePrevue);
 }

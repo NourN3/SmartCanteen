@@ -27,7 +27,6 @@ public class Plat {
     @Column(nullable = false, precision = 5, scale = 2)
     private BigDecimal prix;
 
-    private String image;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)

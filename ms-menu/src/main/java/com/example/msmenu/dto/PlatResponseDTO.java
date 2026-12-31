@@ -18,7 +18,6 @@ public class PlatResponseDTO {
     private String nom;
     private String description;
     private BigDecimal prix;
-    private String image;
     private boolean actif;
     private CategoriePlat categorie;
 

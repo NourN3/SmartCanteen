@@ -16,10 +16,7 @@ public class CommandeEventListener {
 
     private final EvenementCommandeRepository evenementCommandeRepository;
 
-    /**
-     * Consomme les événements de création de commande envoyés par commande-service via RabbitMQ.
-     * Chaque événement reçu est enregistré dans la base MySQL de ms-availability pour conserver un historique.
-     */
+
     @RabbitListener(queues = "commande.creee.queue")
     public void recevoirCommandeCreee(CommandeCreeeEvent event) {
 

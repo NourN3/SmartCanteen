@@ -1,4 +1,3 @@
-
 package com.example.msmenu.services;
 
 import com.example.msmenu.dto.MenuRequestDTO;
@@ -176,9 +175,15 @@ public class ServiceMenu implements MenuService {
 
         verifierMenuNonAnnule(menu);
 
-        if (menuRepository.existsByDateAndIdNot(dto.getDate(), id)) {
+        if (dto.getDate().isBefore(LocalDate.now())) {
             throw new BusinessException(
-                    "Un menu existe déjà pour cette date");
+                    "La date du menu doit être dans le futur");
+        }
+
+        if (menuRepository.existsByDateAndStatutNot(
+                dto.getDate(), StatutMenu.ANNULE)) {
+            throw new BusinessException(
+                    "Un menu actif existe déjà pour cette date");
         }
 
         menu.setDate(dto.getDate());
@@ -215,9 +220,15 @@ public class ServiceMenu implements MenuService {
     @Override
     public MenuResponseDTO creerMenu(MenuRequestDTO dto) {
 
-        if (menuRepository.findByDate(dto.getDate()).isPresent()) {
+        if (dto.getDate().isBefore(LocalDate.now())) {
             throw new BusinessException(
-                    "Un menu existe déjà pour cette date");
+                    "La date du menu doit être dans le futur");
+        }
+
+        if (menuRepository.existsByDateAndStatutNot(
+                dto.getDate(), StatutMenu.ANNULE)) {
+            throw new BusinessException(
+                    "Un menu actif existe déjà pour cette date");
         }
 
         Menu menu = new Menu();

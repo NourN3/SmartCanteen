@@ -74,4 +74,10 @@ public class CommandeController {
 
         return commandeService.annulerCommande(id, userId, role);
     }
+
+    // Vérifier si un menu est encore commandable
+    @GetMapping("/menu/{menuId}/commandable")
+    public boolean estCommandable(@PathVariable Long menuId) {
+        return commandeService.estCommandable(menuId);
+    }
 }

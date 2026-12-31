@@ -1,4 +1,3 @@
-
 package com.example.mscmd.services;
 
 import com.example.mscmd.clients.AvailabilityClient;
@@ -20,6 +19,7 @@ import com.example.mscmd.exceptions.ResourceNotFoundException;
 import com.example.mscmd.mapper.CommandeMapper;
 import com.example.mscmd.repositories.CommandeRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -30,7 +30,7 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
-
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class ServiceCommande implements CommandeService {
@@ -40,6 +40,53 @@ public class ServiceCommande implements CommandeService {
     private final AvailabilityClient availabilityClient;
     private final CommandeEventPublisher commandeEventPublisher;
 
+
+    // Annulation automatique des commandes après annulation d'un menu
+    @Override
+    @Transactional
+    public List<Long> annulerCommandesParMenu(Long menuId) {
+
+        log.info("=== ANNULATION DU MENU {} ===", menuId);
+
+        List<Commande> commandes =
+                commandeRepository.findByMenuIdAndStatut(
+                        menuId,
+                        StatutCommande.CONFIRMEE
+                );
+
+        log.info("Nombre de commandes trouvées : {}", commandes.size());
+
+        List<Long> clients = new ArrayList<>();
+
+        for (Commande commande : commandes) {
+
+            log.info("Commande trouvée : ID={}, MenuID={}, Statut={}",
+                    commande.getId(),
+                    commande.getMenuId(),
+                    commande.getStatut());
+
+            for (LigneCommande ligne : commande.getLignes()) {
+                availabilityClient.annulerReservation(
+                        ligne.getPlatId(),
+                        commande.getDateRetrait(),
+                        ligne.getQuantite()
+                );
+            }
+
+            commande.setStatut(StatutCommande.ANNULEE);
+            commandeRepository.save(commande);
+
+            log.info("Commande {} passée au statut ANNULEE", commande.getId());
+
+            if (!clients.contains(commande.getClientId())) {
+                clients.add(commande.getClientId());
+            }
+        }
+
+        log.info("=== FIN ANNULATION MENU {} ===", menuId);
+
+        return clients;
+    }
     // Récupérer une commande par son ID
     @Override
     @Transactional(readOnly = true)
@@ -175,7 +222,7 @@ public class ServiceCommande implements CommandeService {
                 .minusDays(1)
                 .atTime(LocalTime.of(18, 0));
 
-        if (LocalDateTime.now().isAfter(deadline)) {
+        if (!LocalDateTime.now().isBefore(deadline)) {
             throw new BusinessException(
                     "La période de commande est terminée pour cette date.");
         }
@@ -372,5 +419,19 @@ public class ServiceCommande implements CommandeService {
 
         return CommandeMapper.toDTO(
                 commandeRepository.save(commande));
+    }
+
+    // Vérifier si un menu accepte encore les commandes
+    @Override
+    @Transactional(readOnly = true)
+    public boolean estCommandable(Long menuId) {
+
+        MenuClientDTO menu = verifierMenu(menuId);
+
+        LocalDateTime deadline = menu.getDate()
+                .minusDays(1)
+                .atTime(LocalTime.of(18, 0));
+
+        return LocalDateTime.now().isBefore(deadline);
     }
 }
