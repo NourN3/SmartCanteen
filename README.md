@@ -1,10 +1,10 @@
-# 🍽️ SmartCanteen
+# SmartCanteen
 
 **Application de gestion de cantine basée sur une architecture microservices.**
 
 SmartCanteen est une application permettant de centraliser la gestion des plats, des menus, des disponibilités et des commandes d'une cantine. Elle propose deux espaces : Administrateur et Client.
 
-## 🎯 Objectifs du projet
+##  Objectifs du projet
 
 - Faciliter la gestion des plats et des menus.
 - Permettre aux clients de consulter les menus publiés.
@@ -13,9 +13,10 @@ SmartCanteen est une application permettant de centraliser la gestion des plats,
 - Assurer une communication fiable entre les microservices.
 - Sécuriser l'accès aux fonctionnalités selon les rôles des utilisateurs.
 
-## 👥 Profils utilisateurs
+##  Profils utilisateurs
 
 ### Administrateur
+
 - Gérer les plats et leurs catégories.
 - Créer, modifier et publier des menus.
 - Annuler un menu.
@@ -23,13 +24,14 @@ SmartCanteen est une application permettant de centraliser la gestion des plats,
 - Gérer les quantités prévues et validées.
 
 ### Client
+
 - Créer un compte et se connecter.
 - Consulter les menus publiés.
 - Consulter les plats et leurs disponibilités.
 - Passer des commandes.
 - Consulter ses commandes et ses notifications.
 
-## 🏗️ Architecture technique
+##  Architecture technique
 
 Le backend repose sur une architecture microservices développée avec Spring Boot.
 
@@ -44,9 +46,10 @@ Le backend repose sur une architecture microservices développée avec Spring Bo
 | MS Commande | Gestion des commandes et notifications | 8083 |
 | RabbitMQ | Messagerie asynchrone | 5672 |
 
-## 🛠️ Technologies utilisées
+##  Technologies utilisées
 
-**Backend**
+### Backend
+
 - Java 21
 - Spring Boot
 - Spring Security
@@ -56,20 +59,23 @@ Le backend repose sur une architecture microservices développée avec Spring Bo
 - Spring Cloud Config
 - Spring RestClient
 
-**Frontend**
+### Frontend
+
 - Flutter
 - Dart
 
-**Base de données et communication**
+### Base de données et communication
+
 - MariaDB
 - Flyway
 - RabbitMQ
 
-**Sécurité**
+### Sécurité
+
 - JWT (Access Token et Refresh Token)
 - BCrypt
 
-## 🔄 Communication entre microservices
+##  Communication entre microservices
 
 Deux modes de communication sont utilisés :
 
@@ -77,10 +83,11 @@ Deux modes de communication sont utilisés :
 - **Communication asynchrone :** RabbitMQ permet de transmettre les événements entre les microservices.
 
 Deux événements principaux sont gérés :
+
 - `CommandeCreeeEvent` : transmission des informations d'une commande à MS Availability pour conserver un historique.
 - `MenuAnnuleEvent` : notification de MS Commande lorsqu'un menu est annulé.
 
-## 🔐 Sécurité
+##  Sécurité
 
 L'authentification est assurée par MS Auth avec Spring Security et JWT.
 
@@ -90,7 +97,7 @@ L'authentification est assurée par MS Auth avec Spring Security et JWT.
 - Protection des routes selon les autorisations.
 - Vérification des tokens au niveau de la Gateway et des microservices.
 
-## 📁 Structure du dépôt
+##  Structure du dépôt
 
 ```text
 SmartCanteen/
@@ -116,27 +123,34 @@ SmartCanteen/
 └── README.md
 ```
 
-## ▶️ Exécution du projet
+##  Exécution du projet
 
 ### Prérequis
 
 - JDK 21
 - Maven
 - Flutter SDK
-- MariaDB
-- RabbitMQ
+- XAMPP (MariaDB)
+- Docker Desktop (RabbitMQ)
 - IDE compatible avec Java et Flutter
 
 ### Démarrage du backend
 
 1. Lancer XAMPP et démarrer MySQL (MariaDB).
 2. Démarrer le conteneur RabbitMQ avec Docker :
+
    ```bash
    docker start smartcanteen-rabbitmq
    ```
-3. Démarrer le Discovery Server (Eureka).
-4. Démarrer les microservices MS Auth, MS Menu, MS Availability et MS Commande.
-5. Démarrer l'API Gateway.
+
+3. Démarrer le Config Server.
+4. Démarrer le Discovery Server (Eureka).
+5. Démarrer les microservices :
+    - MS Auth
+    - MS Menu
+    - MS Availability
+    - MS Commande
+6. Démarrer l'API Gateway.
 
 ### Démarrage du frontend
 
@@ -147,9 +161,7 @@ flutter pub get
 flutter run
 ```
 
-**Remarque :** les configurations de connexion à la base de données, à RabbitMQ et entre les services doivent être adaptées à l'environnement local.
-
-## 📌 État du projet
+##  État du projet
 
 Le backend des différents microservices est développé avec les fonctionnalités principales de gestion, de communication et de sécurité.
 
