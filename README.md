@@ -161,10 +161,3 @@ flutter pub get
 flutter run
 ```
 
-##  État du projet
-
-Le backend des différents microservices est développé avec les fonctionnalités principales de gestion, de communication et de sécurité.
-
-Le frontend Flutter est en cours de développement, avec les interfaces des espaces Client et Administrateur.
-
-
